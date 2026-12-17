@@ -1,120 +1,178 @@
 # I-STEM Code Exchange Hub
 ## Payment Module Development Challenge
- 
+
 ### Your Code. A Shared Solution.
- 
-The I-STEM Code Exchange Hub is a voluntary,
-community-led initiative that facilitates the sharing
-of reusable software modules, source code,
-technical documentation and integration guidance
-across India's research infrastructure ecosystem.
- 
-## About the Challenge
- 
-Develop a reusable, secure and configurable
-Payment Integration Module that enables institutions
-to connect their existing payment systems with
-the I-STEM Facility Booking Record (FBR) workflow.
- 
-## Official Challenge Resources
- 
-- [I-STEM Code Exchange Hub](https://www.istem.gov.in/code-exchange)
-- [Payment Module Problem Statement](https://www.istem.gov.in/code-exchange/payment-module)
-- [Sandbox API and FBR Schema Reference](https://www.istem.gov.in/code-exchange/payment-module/sandbox-spec)
- 
-## Eligibility
- 
-- Students
-- Research Scholars
-- Faculty Members
-- Eligible Academic Teams
- 
-## Registration of Interest
- 
-Participants must register or log in to the
-I-STEM portal and follow the challenge
-participation instructions.
- 
-Deadline to register your interest:
- 
-**15 December 2026**
- 
-The final solution submission deadline will
-be communicated separately.
- 
-## Functional Requirements
- 
-The proposed solution should address:
- 
-1. FBR retrieval and validation.
-2. Online payment gateway integration.
-3. Institutional wallet and grant-based settlements.
-4. Offline and bank-assisted payments.
-5. Verified payment-status communication.
-6. Transaction tracking and reconciliation.
-7. Failure handling and duplicate prevention.
-8. Secure API authentication and communication.
- 
-Participants must follow the approved Sandbox API
-contract published on the I-STEM portal.
- 
-## Expected Deliverables
- 
-- Complete source code.
-- Architecture and workflow documentation.
-- API integration documentation.
-- Installation and configuration guide.
-- Standard Operating Procedure (SOP).
-- Test cases and test evidence.
-- Sandbox demonstration.
-- Dependency and licensing information.
- 
-## Contribution Process
- 
-1. Register your interest through the I-STEM portal.
-2. Fork this repository.
-3. Create a separate development branch.
-4. Develop and test your solution.
-5. Include the required documentation.
-6. Submit a Pull Request for review.
-7. Complete the required contributor checks.
-8. Record your submission through the I-STEM portal
-   once solution submissions are enabled.
- 
-## Security Requirements
- 
-Use synthetic FBR records and approved sandbox
-credentials only.
- 
-Do not commit production credentials, API secrets,
-personal information, confidential financial data
-or internal I-STEM database information.
- 
-## Rewards and Recognition
- 
-Cash prizes for the top three winning entries.
- 
-Additional recognition includes:
- 
-- Mementoes and certificates.
-- Hall of Fame recognition on I-STEM.
-- Social media spotlight.
-- Sponsored event participation for winners.
- 
-Other successful participants will receive
-a participation certificate.
- 
-## Disclaimer
- 
-I-STEM facilitates software discovery,
-collaboration and institutional reuse.
- 
-Contributed software must be independently
-assessed, tested and approved by the adopting
-institution before deployment.
- 
-## Contact
- 
-code-exchange@istem.co.in
- 
-Official Website: https://www.istem.gov.in
+
+## 1. Project Overview
+
+This project develops a reusable Python-based Payment Integration Module for connecting payment workflows with the I-STEM Facility Booking Record (FBR) system.
+
+The implementation demonstrates FBR validation, payment calculation, payment mode validation, API communication, transaction management, callback validation and persistent transaction storage using SQLite.
+
+**Current implementation:** Local demonstration using synthetic FBR and payment callback data.
+
+## 2. Implemented Features
+
+- FBR data validation.
+- Payment amount and GST calculation using Python Decimal.
+- Payment mode validation.
+- API client with HTTPS enforcement.
+- Token-based API authentication implementation.
+- FBR retrieval and payment status retrieval methods.
+- Payment submission API client method.
+- Duplicate transaction prevention.
+- Payment status validation and updates.
+- SQLite transaction persistence.
+- Automated unit testing.
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.13 | Programming language |
+| Requests | HTTP API communication |
+| SQLite | Persistent transaction storage |
+| unittest | Automated testing |
+| Git and GitHub | Version control |
+
+## 4. Project Structure
+
+| File | Description |
+|---|---|
+| main.py | Main payment workflow |
+| api_client.py | I-STEM API client |
+| transaction_manager.py | Transaction management |
+| transaction_database.py | SQLite database operations |
+| persistence_demo.py | Persistence demonstration |
+| test_api_client.py | API client tests |
+| test_transaction_manager.py | Transaction manager tests |
+| test_transaction_database.py | Database tests |
+| ARCHITECTURE.md | System architecture |
+| API_DOCUMENTATION.md | API documentation |
+| INSTALLATION.md | Installation guide |
+| SOP.md | Standard Operating Procedure |
+| TEST_CASES.md | Test cases and results |
+| requirements.txt | Python dependencies |
+
+## 5. Architecture and Workflow
+
+The payment workflow consists of:
+
+1. FBR data retrieval and validation.
+2. Payment amount calculation.
+3. Payment mode validation.
+4. Transaction registration.
+5. Duplicate transaction checking.
+6. Payment callback validation.
+7. Payment status updates.
+8. SQLite transaction persistence.
+
+Refer to [ARCHITECTURE.md](ARCHITECTURE.md) for the detailed architecture.
+
+## 6. Installation
+
+### Prerequisites
+
+- Python 3.13 or compatible Python 3 version.
+- Git.
+- Visual Studio Code (recommended).
+
+### Setup
+
+Navigate to the project directory:
+
+```powershell
+cd payment-module-challenge
+```
+
+Create a virtual environment:
+
+```powershell
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## 7. Configuration
+
+The API client reads the following environment variables:
+
+- `ISTEM_SANDBOX_URL`
+- `ISTEM_SANDBOX_USERNAME`
+- `ISTEM_SANDBOX_PASSWORD`
+
+Actual sandbox credentials and a confirmed sandbox base URL have not been provided.
+
+Therefore, live sandbox authentication and payment submission have not yet been verified.
+
+The local demonstration can run without these credentials.
+
+## 8. Running the Application
+
+Execute:
+
+```powershell
+python main.py
+```
+
+The application demonstrates FBR validation, payment calculation, payment mode validation, transaction registration, callback validation and SQLite storage.
+
+## 9. Database Persistence
+
+The application uses SQLite to preserve transaction details between program executions.
+
+Default database file:
+
+`transactions.db`
+
+The transaction table stores:
+
+| Field | Description |
+|---|---|
+| transaction_id | Unique transaction identifier |
+| fbr_number | FBR reference number |
+| amount | Transaction amount |
+| status | Payment status |
+
+Duplicate transaction IDs are rejected.
+
+To demonstrate persistence:
+
+```powershell
+python persistence_demo.py
+```
+
+The demonstration saves a transaction, closes the database connection, opens a new connection and retrieves the saved transaction.
+
+## 10. Automated Testing
+
+Run all tests:
+
+```powershell
+python -m unittest -v
+```
+
+### Test Results
+
+| Component | Tests | Passed |
+|---|---:|---:|
+| API Client | 9 | 9 |
+| Transaction Manager | 5 | 5 |
+| SQLite Database | 1 | 1 |
+| **Total** | **15** | **15** |
+
+All 15 automated tests have passed successfully.
+
+The persistence demonstration also successfully retrieved a previously saved transaction across separate executions.
+
+## 11. Implementation Limitations and
